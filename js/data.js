@@ -49,6 +49,7 @@
     siteName: "Willow Borain",
     cursor: { image: null, size: 32, hotspot: "topleft" },
     footer: { space: 45 },
+    tracking: 0,
     typography: {
       siteName: { weight: 400, size: 30 },
       nav: { weight: 400, size: 13 },
