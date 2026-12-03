@@ -1,7 +1,7 @@
 (function () {
   // Shown at the bottom of the Style panel. Bump alongside the ?v= query
   // strings in index.html so a stale copy can be identified at a glance.
-  var EDITOR_VERSION = "26";
+  var EDITOR_VERSION = "28";
   var data = null;
   var currentId = "home";
   var openGroups = {};
@@ -123,6 +123,14 @@
       "phone-desktop-layout",
       (data.phoneLayout || "desktop") === "desktop"
     );
+  }
+
+  // Nudges every piece of text's own letter-spacing by the same amount,
+  // rather than replacing it, so the relative spacing between e.g. nav
+  // links and body text is preserved.
+  function applyTracking() {
+    var n = typeof data.tracking === "number" ? data.tracking : 0;
+    document.documentElement.style.setProperty("--tracking", n + "em");
   }
 
   // Blank space below the last photo, as a proportion of screen height.
@@ -730,6 +738,7 @@
 
   function render() {
     applyTypography();
+    applyTracking();
     applyCursor();
     applyFooterSpace();
     applyPhoneLayout();
@@ -906,6 +915,7 @@
     var logoPreview = logo.image
       ? '<img class="logo-preview" src="' + esc(window.WB.resolveSrc(logo.image)) + '" alt="">'
       : '<span class="hint" style="margin:0">No logo — showing the name as text.</span>';
+    var tracking = typeof data.tracking === "number" ? data.tracking : 0;
     var footerSpace =
       data.footer && typeof data.footer.space === "number" ? data.footer.space : 45;
     var phoneLayout = data.phoneLayout === "stacked" ? "stacked" : "desktop";
@@ -918,6 +928,14 @@
       "<h3>Style</h3>" +
         '<p class="hint">Everything is Helvetica — this sets the weight and size for each kind of text. Changes preview instantly.</p>' +
         rows +
+        '<div class="typo-row"><span>Tracking</span>' +
+        '<input type="range" id="tracking-range" min="-0.05" max="0.02" step="0.005" value="' +
+        tracking +
+        '">' +
+        '<input type="number" id="tracking-num" min="-0.05" max="0.02" step="0.005" value="' +
+        tracking +
+        '"></div>' +
+        '<p class="hint">Nudges the spacing between letters everywhere on the site. Negative brings them closer together.</p>' +
         '<div class="group-heading">Heading</div>' +
         '<p class="hint">Replace the name at the top with your own wordmark. Use a PNG with a transparent background so it sits on the white page. The name is still used for the browser tab and for screen readers.</p>' +
         '<div class="cursor-row">' +
@@ -1042,6 +1060,27 @@
     spaceNum.addEventListener("input", function () {
       if (this.value === "") return;
       setFooterSpace(this.value);
+    });
+
+    var trackingRange = modal.querySelector("#tracking-range");
+    var trackingNum = modal.querySelector("#tracking-num");
+
+    function setTracking(value) {
+      var n = Math.max(-0.05, Math.min(0.02, Number(value)));
+      if (isNaN(n)) return;
+      data.tracking = n;
+      trackingRange.value = n;
+      trackingNum.value = n;
+      applyTracking();
+      markDirty();
+    }
+
+    trackingRange.addEventListener("input", function () {
+      setTracking(this.value);
+    });
+    trackingNum.addEventListener("input", function () {
+      if (this.value === "") return;
+      setTracking(this.value);
     });
 
     modal.querySelector("#phone-layout").addEventListener("change", function () {
@@ -2106,6 +2145,28 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(renderPage, 180);
   });
+
+  // A photo <img> can fail to load right after it's published — the CDN
+  // edge serving this visitor hasn't picked up the new file yet — and some
+  // in-app browsers (Instagram's among them) also just drop the ball on a
+  // lazy-loaded image that's already on screen when it's inserted via
+  // innerHTML, leaving it broken until the page is reloaded from scratch.
+  // Image error events don't bubble, so this has to listen during capture.
+  document.addEventListener(
+    "error",
+    function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== "IMG" || !img.closest(".photo-media")) return;
+      var tries = (Number(img.dataset.retries) || 0) + 1;
+      if (tries > 5) return;
+      img.dataset.retries = tries;
+      var base = img.src.split("?")[0];
+      setTimeout(function () {
+        img.src = base + "?retry=" + tries;
+      }, 1000 * tries);
+    },
+    true
+  );
 
   // ---------- boot ----------
 

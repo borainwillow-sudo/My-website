@@ -24,6 +24,7 @@
   --f-body-size: 15px;
   --f-caption-weight: 400;
   --f-caption-size: 12px;
+  --tracking: 0em;
 }
 
 * {
@@ -45,7 +46,7 @@ body {
 }
 
 body {
-  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--ink);
   background: #fff;
   -webkit-font-smoothing: antialiased;
@@ -104,7 +105,7 @@ img {
   font-weight: var(--f-siteName-weight);
   font-size: var(--f-siteName-size);
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em + var(--tracking));
   margin-bottom: 2.6rem;
   max-width: 6em;
 }
@@ -132,7 +133,7 @@ img {
   padding: 0.42rem 0;
   font-weight: var(--f-nav-weight);
   font-size: var(--f-nav-size);
-  letter-spacing: 0.06em;
+  letter-spacing: calc(0.06em + var(--tracking));
   text-transform: uppercase;
   color: var(--ink);
   background: none;
@@ -169,7 +170,7 @@ img {
 .nav-child {
   padding: 0.36rem 0;
   font-size: calc(var(--f-nav-size) - 1px);
-  letter-spacing: 0.05em;
+  letter-spacing: calc(0.05em + var(--tracking));
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -273,7 +274,7 @@ img {
 .header-title {
   font-weight: var(--f-pageTitle-weight);
   font-size: var(--f-pageTitle-size);
-  letter-spacing: 0.09em;
+  letter-spacing: calc(0.09em + var(--tracking));
   text-transform: uppercase;
 }
 
@@ -373,7 +374,7 @@ img {
     color: var(--ink);
     font-weight: 500;
     font-size: var(--f-pageTitle-size);
-    letter-spacing: 0.06em;
+    letter-spacing: calc(0.06em + var(--tracking));
     text-transform: uppercase;
     opacity: 0;
     transition: opacity 0.18s ease;
@@ -395,7 +396,7 @@ img {
   right: 0;
   z-index: 12;
   font-size: 10px;
-  letter-spacing: 0.06em;
+  letter-spacing: calc(0.06em + var(--tracking));
   text-transform: uppercase;
   color: var(--accent);
   background: #fff;
@@ -649,7 +650,7 @@ body.touch-tools .photo-block .photo-tools {
 .photo-tools button {
   font-family: inherit;
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em + var(--tracking));
   text-transform: uppercase;
   background: #fff;
   border: 1px solid var(--line);
@@ -678,7 +679,7 @@ body.touch-tools .photo-block .photo-tools {
   color: var(--ink);
   padding: 0.5rem 1.05rem;
   font-size: 12px;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em + var(--tracking));
   cursor: pointer;
   white-space: nowrap;
 }
@@ -767,7 +768,7 @@ body.touch-tools .photo-block .photo-tools {
 .save-status {
   font-size: 12px;
   color: #bdbdbd;
-  letter-spacing: 0.03em;
+  letter-spacing: calc(0.03em + var(--tracking));
 }
 
 .save-status.is-saving {
@@ -808,7 +809,7 @@ body.is-editing {
 .modal h3 {
   margin: 0 0 4px;
   font-size: 15px;
-  letter-spacing: 0.06em;
+  letter-spacing: calc(0.06em + var(--tracking));
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -823,7 +824,7 @@ body.is-editing {
 .modal label {
   display: block;
   font-size: 12px;
-  letter-spacing: 0.05em;
+  letter-spacing: calc(0.05em + var(--tracking));
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 5px;
@@ -934,7 +935,7 @@ body.is-editing {
 
 .group-heading {
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em + var(--tracking));
   text-transform: uppercase;
   color: var(--muted);
   margin: 16px 0 4px;
@@ -1220,7 +1221,7 @@ body.is-editing .sel-tools {
 
 .sel-tools-label {
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: calc(0.06em + var(--tracking));
   text-transform: uppercase;
   color: var(--muted);
   margin-right: 2px;
