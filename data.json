@@ -350,5 +350,6 @@
   "logo": {
     "image": null,
     "size": 100
-  }
+  },
+  "tracking": -0.05
 }
