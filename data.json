@@ -284,6 +284,17 @@
           "x": 7.91,
           "y": 480.73,
           "w": 62.08
+        },
+        {
+          "id": "mx7onueujd4n4s",
+          "display": "photos/mx7onueujd4n4s.jpg",
+          "thumb": "photos/mx7onueujd4n4s-t.jpg",
+          "width": 2560,
+          "height": 1777,
+          "caption": "",
+          "x": 1,
+          "y": 1011.39,
+          "w": 31.33
         }
       ],
       "texts": []
