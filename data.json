@@ -2,7 +2,7 @@
   "siteName": "Willow Borain",
   "typography": {
     "siteName": {
-      "weight": 500,
+      "weight": 700,
       "size": 60
     },
     "nav": {
@@ -45,9 +45,9 @@
           "width": 1820,
           "height": 1390,
           "caption": "",
-          "x": 20.98,
-          "y": 959.74,
-          "w": 30.72,
+          "x": 7.51,
+          "y": 936.38,
+          "w": 42.49,
           "title": "",
           "link": ""
         },
@@ -58,9 +58,9 @@
           "width": 2087,
           "height": 2560,
           "caption": "",
-          "x": 29.92,
-          "y": 730.26,
-          "w": 39.48,
+          "x": 35.11,
+          "y": 830.93,
+          "w": 28.22,
           "title": "",
           "link": "#/tattoo-convention-polaroids"
         },
@@ -71,24 +71,25 @@
           "width": 2560,
           "height": 1774,
           "caption": "",
-          "x": 2.41,
-          "y": 790.87,
-          "w": 58.82,
+          "x": 16.49,
+          "y": 778.26,
+          "w": 63.64,
           "title": "",
           "link": "#/personal-work"
         },
         {
           "id": "msn3c4o4er740p",
-          "display": "photos/msn3c4o4er740p.jpg",
-          "thumb": "photos/msn3c4o4er740p-t.jpg",
-          "width": 2136,
+          "display": "photos/mui9ubcsm2te5y.jpg",
+          "thumb": "photos/mui9ubcsm2te5y-t.jpg",
+          "width": 1790,
           "height": 2560,
           "caption": "",
-          "x": 29.92,
-          "y": 462.49,
-          "w": 39.48,
+          "x": 6.04,
+          "y": 495.9,
+          "w": 86.36,
           "title": "",
-          "link": "#/personal-work"
+          "link": "#/personal-work",
+          "rotate": 270
         },
         {
           "id": "msn3nlj1jlaku1",
@@ -97,9 +98,9 @@
           "width": 1994,
           "height": 2560,
           "caption": "",
-          "x": 30.23,
-          "y": 569.64,
-          "w": 39.29
+          "x": 52.43,
+          "y": 631.28,
+          "w": 43.33
         },
         {
           "id": "mskb791sp52vu2",
@@ -108,9 +109,9 @@
           "width": 2560,
           "height": 1706,
           "caption": "",
-          "x": 2.41,
-          "y": 838.82,
-          "w": 94.84,
+          "x": 10.95,
+          "y": 568.19,
+          "w": 77.59,
           "title": "Girlhood",
           "link": "https://www.dazeddigital.com/art-photography/article/66567/1/willow-borain-girlhood-photograph-series-teenage-adolescence-portraits"
         },
@@ -121,9 +122,9 @@
           "width": 2085,
           "height": 2560,
           "caption": "",
-          "x": 46.4,
-          "y": 146.03,
-          "w": 50.51,
+          "x": 48.32,
+          "y": 148.07,
+          "w": 47.3,
           "title": "",
           "link": "#/portraits"
         },
@@ -134,9 +135,9 @@
           "width": 1883,
           "height": 2560,
           "caption": "",
-          "x": 29.92,
-          "y": 512.63,
-          "w": 39.48,
+          "x": 49.75,
+          "y": 430.54,
+          "w": 35.08,
           "title": "",
           "link": "#/tayla-mike"
         },
@@ -147,42 +148,20 @@
           "width": 1209,
           "height": 1926,
           "caption": "",
-          "x": 57.82,
-          "y": 920.61,
-          "w": 30.72
+          "x": 61.27,
+          "y": 898.73,
+          "w": 35.57
         },
         {
           "id": "mspyvp5pdj7ed7",
-          "display": "photos/mtn8asutwhsb05.jpg",
-          "thumb": "photos/mtn8asutwhsb05-t.jpg",
-          "width": 2403,
-          "height": 1637,
+          "display": "photos/mui9s7gqh9a7jg.jpg",
+          "thumb": "photos/mui9s7gqh9a7jg-t.jpg",
+          "width": 1883,
+          "height": 2560,
           "caption": "",
-          "x": 14.76,
-          "y": 401.88,
-          "w": 70.47
-        },
-        {
-          "id": "mta7f9b8so9bpt",
-          "display": "photos/mtn8994prgdd4h.jpg",
-          "thumb": "photos/mtn8994prgdd4h-t.jpg",
-          "width": 2560,
-          "height": 1828,
-          "caption": "",
-          "x": 17.97,
-          "y": 268.09,
-          "w": 63.2
-        },
-        {
-          "id": "mtcvhrrk2j6y1c",
-          "display": "photos/mtcvhrrk2j6y1c.jpg",
-          "thumb": "photos/mtcvhrrk2j6y1c-t.jpg",
-          "width": 1710,
-          "height": 2274,
-          "caption": "",
-          "x": 66.33,
-          "y": 790.87,
-          "w": 30.92
+          "x": 13.14,
+          "y": 430.47,
+          "w": 35.18
         },
         {
           "id": "mtd0x6a4nvc1sm",
@@ -191,9 +170,9 @@
           "width": 2009,
           "height": 2386,
           "caption": "",
-          "x": 30.41,
-          "y": 623.9,
-          "w": 38.99
+          "x": 4.15,
+          "y": 631.08,
+          "w": 47.01
         },
         {
           "id": "mtn8bszzl10bdm",
@@ -202,31 +181,20 @@
           "width": 2560,
           "height": 1716,
           "caption": "",
-          "x": 17.97,
-          "y": 221.4,
-          "w": 63.2
-        },
-        {
-          "id": "mtn8d00s43ndhw",
-          "display": "photos/muh7fdn7dr3d53.jpg",
-          "thumb": "photos/muh7fdn7dr3d53-t.jpg",
-          "width": 1872,
-          "height": 2560,
-          "caption": "",
-          "x": 30.41,
-          "y": 673.61,
-          "w": 38.99
+          "x": 9.91,
+          "y": 221.79,
+          "w": 79.33
         },
         {
           "id": "muh6qw29wcye2u",
-          "display": "photos/muh8czmtcfxpz8.jpg",
-          "thumb": "photos/muh8czmtcfxpz8-t.jpg",
-          "width": 1603,
-          "height": 2171,
+          "display": "photos/mui9pl1w63q473.jpg",
+          "thumb": "photos/mui9pl1w63q473-t.jpg",
+          "width": 1970,
+          "height": 2560,
           "caption": "",
-          "x": 2.18,
-          "y": 0,
-          "w": 45.25
+          "x": 4.15,
+          "y": 4.66,
+          "w": 40.14
         },
         {
           "id": "muh6r8dxhpqgjs",
@@ -235,9 +203,9 @@
           "width": 1953,
           "height": 2560,
           "caption": "",
-          "x": 50,
+          "x": 51.36,
           "y": 0,
-          "w": 46.84
+          "w": 45.48
         },
         {
           "id": "muh6ri9ea6i43c",
@@ -257,9 +225,9 @@
           "width": 1784,
           "height": 2560,
           "caption": "",
-          "x": 5,
-          "y": 325.25,
-          "w": 43.99
+          "x": 2.41,
+          "y": 348.44,
+          "w": 47.17
         },
         {
           "id": "muh6s5dcly09pg",
@@ -268,8 +236,8 @@
           "width": 2560,
           "height": 1994,
           "caption": "",
-          "x": 9.91,
-          "y": 74.23,
+          "x": 9.85,
+          "y": 72.45,
           "w": 79.33
         },
         {
@@ -279,8 +247,8 @@
           "width": 1966,
           "height": 2560,
           "caption": "",
-          "x": 53.5,
-          "y": 329.83,
+          "x": 55.39,
+          "y": 355.3,
           "w": 41.45
         },
         {
@@ -290,9 +258,45 @@
           "width": 2560,
           "height": 1950,
           "caption": "",
-          "x": 9.13,
-          "y": 920.61,
-          "w": 42.57
+          "x": 2.18,
+          "y": 872.4,
+          "w": 50.96
+        },
+        {
+          "id": "mui9yy7djxuv0h",
+          "display": "photos/muiac1nb6lfamr.jpg",
+          "thumb": "photos/muiac1nb6lfamr-t.jpg",
+          "width": 1685,
+          "height": 2487,
+          "caption": "",
+          "x": 22.32,
+          "y": 697.95,
+          "w": 51.99,
+          "saturation": 84
+        },
+        {
+          "id": "muiajhxnmmsl3j",
+          "display": "photos/muiajhxnmmsl3j.jpg",
+          "thumb": "photos/muiajhxnmmsl3j-t.jpg",
+          "width": 508,
+          "height": 500,
+          "caption": "",
+          "x": 38.21,
+          "y": 984.17,
+          "w": 23.59,
+          "title": "",
+          "link": "https://www.instagram.com/willowborain/"
+        },
+        {
+          "id": "mujl5giu4rmm51",
+          "display": "photos/mujl5giu4rmm51.jpg",
+          "thumb": "photos/mujl5giu4rmm51-t.jpg",
+          "width": 2560,
+          "height": 1701,
+          "caption": "",
+          "x": 9.85,
+          "y": 276.46,
+          "w": 79.39
         }
       ]
     },
@@ -309,25 +313,25 @@
       "photos": [
         {
           "id": "muh8pb3x0lkhe5",
-          "display": "photos/muh8pb3x0lkhe5.jpg",
-          "thumb": "photos/muh8pb3x0lkhe5-t.jpg",
-          "width": 1790,
-          "height": 2560,
+          "display": "photos/muiaopnextt105.jpg",
+          "thumb": "photos/muiaopnextt105-t.jpg",
+          "width": 1626,
+          "height": 1333,
           "caption": "",
-          "x": 21.89,
-          "y": 12.72,
-          "w": 52.41
+          "x": 12.01,
+          "y": 12.54,
+          "w": 75.99
         }
       ],
       "texts": [
         {
           "id": "muh8nwye56r6i6",
           "type": "text",
-          "text": "Click here to email me.",
+          "text": "Email me here.",
           "align": "left",
-          "x": 26.09,
+          "x": 34.64,
           "y": 0,
-          "w": 44.01,
+          "w": 29.08,
           "link": "mailto:borainwillow@gmail.com"
         }
       ]
