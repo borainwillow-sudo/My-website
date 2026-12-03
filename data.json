@@ -39,19 +39,6 @@
       },
       "photos": [
         {
-          "id": "mshn20nqjuqloq",
-          "display": "photos/mx7i63kue0uypr.jpg",
-          "thumb": "photos/mx7i63kue0uypr-t.jpg",
-          "width": 2560,
-          "height": 1716,
-          "caption": "",
-          "x": 27.74,
-          "y": 883.43,
-          "w": 42.49,
-          "title": "",
-          "link": ""
-        },
-        {
           "id": "mshn855ci80363",
           "display": "photos/mshn855ci80363.jpg",
           "thumb": "photos/mshn855ci80363-t.jpg",
@@ -139,17 +126,6 @@
           "w": 36.04,
           "title": "",
           "link": ""
-        },
-        {
-          "id": "mspxifoihwzbqa",
-          "display": "photos/mx7ibqk09x74a3.jpg",
-          "thumb": "photos/mx7ibqk09x74a3-t.jpg",
-          "width": 2560,
-          "height": 1716,
-          "caption": "",
-          "x": 27.99,
-          "y": 915,
-          "w": 42.41
         },
         {
           "id": "mspyvp5pdj7ed7",
@@ -292,9 +268,9 @@
           "width": 2560,
           "height": 1777,
           "caption": "",
-          "x": 1,
-          "y": 1011.39,
-          "w": 31.33
+          "x": 21.774999999999995,
+          "y": 878.8227276632302,
+          "w": 52.55
         }
       ],
       "texts": []
