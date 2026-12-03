@@ -318,9 +318,9 @@
           "type": "text",
           "text": "Email me here.",
           "align": "left",
-          "x": 34.64,
-          "y": 0,
-          "w": 29.08,
+          "x": 15.803082581615122,
+          "y": 78.94014443728523,
+          "w": 32.33,
           "link": "mailto:borainwillow@gmail.com"
         },
         {
@@ -328,8 +328,8 @@
           "type": "text",
           "text": "Photographer from Cape Town. With work published in Dazed and Tortoise Magazine, including a series on the Black Mambas anti-poaching unit in Hoedspruit.\n\n\n\n\nCommercial clients include YOCO, Superbalist, Deluxe Coffeeworks, Continental China, SA Harvest, Ballo Eyewear, Merwe Mode and 4WKS.",
           "align": "left",
-          "x": 12.01,
-          "y": 0,
+          "x": 14.03,
+          "y": 10.93,
           "w": 64.66
         }
       ]
