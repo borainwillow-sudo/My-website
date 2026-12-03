@@ -322,6 +322,15 @@
           "y": 0,
           "w": 29.08,
           "link": "mailto:borainwillow@gmail.com"
+        },
+        {
+          "id": "mx7ih59pnrokwd",
+          "type": "text",
+          "text": "",
+          "align": "left",
+          "x": 1,
+          "y": 78.84,
+          "w": 64.66
         }
       ]
     }
