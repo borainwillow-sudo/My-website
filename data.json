@@ -305,6 +305,17 @@
           "x": 25.1,
           "y": 1046.01,
           "w": 52.65
+        },
+        {
+          "id": "mx92yglma74mqc",
+          "display": "photos/mx92yglma74mqc.jpg",
+          "thumb": "photos/mx92yglma74mqc-t.jpg",
+          "width": 2560,
+          "height": 1828,
+          "caption": "",
+          "x": 35.394999999999996,
+          "y": 1019.4519614475946,
+          "w": 31.33
         }
       ],
       "texts": []
