@@ -72,6 +72,12 @@ after that it asks for it. In edit mode you can:
   hair; hold **Shift** for larger steps. Easier than dragging for fine
   alignment.
 - **Resize** from the square handle at the bottom-right corner.
+- **Shift-click (or Cmd/Ctrl-click) more photos** to select a group — each
+  gets the blue outline. Dragging or arrow-nudging any one of them then moves
+  the whole group together, keeping their positions relative to each other.
+  Shift-click a photo again to drop it out of the group, or press **Escape**
+  to clear the selection entirely. A desktop-only trick, since it needs a
+  keyboard modifier.
 
 ### Everything else in edit mode
 
