@@ -360,6 +360,17 @@
           "x": 11.98,
           "y": 1252.88,
           "w": 28.75
+        },
+        {
+          "id": "mx9351gsmu62i9",
+          "display": "photos/mx9351gsmu62i9.jpg",
+          "thumb": "photos/mx9351gsmu62i9-t.jpg",
+          "width": 2560,
+          "height": 2043,
+          "caption": "",
+          "x": 1,
+          "y": 1319.8,
+          "w": 31.33
         }
       ],
       "texts": []
