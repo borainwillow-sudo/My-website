@@ -371,6 +371,17 @@
           "x": 1,
           "y": 1319.8,
           "w": 31.33
+        },
+        {
+          "id": "mx935des1b2ze4",
+          "display": "photos/mx935des1b2ze4.jpg",
+          "thumb": "photos/mx935des1b2ze4-t.jpg",
+          "width": 2096,
+          "height": 2560,
+          "caption": "",
+          "x": 44.150000000000006,
+          "y": 1176.057839347079,
+          "w": 31.33
         }
       ],
       "texts": []
