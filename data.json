@@ -415,6 +415,17 @@
           "x": 65.27,
           "y": 1304.6,
           "w": 26.82
+        },
+        {
+          "id": "mx93cc0tco62a4",
+          "display": "photos/mx93cc0tco62a4.jpg",
+          "thumb": "photos/mx93cc0tco62a4-t.jpg",
+          "width": 2560,
+          "height": 2141,
+          "caption": "",
+          "x": 32.015,
+          "y": 1297.792534364261,
+          "w": 31.33
         }
       ],
       "texts": []
