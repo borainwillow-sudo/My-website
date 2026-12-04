@@ -327,6 +327,17 @@
           "x": 14.13,
           "y": 1134.42,
           "w": 31.33
+        },
+        {
+          "id": "mx930kx4okoz67",
+          "display": "photos/mx930kx4okoz67.jpg",
+          "thumb": "photos/mx930kx4okoz67-t.jpg",
+          "width": 1463,
+          "height": 2048,
+          "caption": "",
+          "x": 53.72,
+          "y": 1135.86,
+          "w": 31.33
         }
       ],
       "texts": []
