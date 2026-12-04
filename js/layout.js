@@ -13,7 +13,9 @@
   // silently moved every existing photo. y is converted to pixels here
   // instead, and recomputed whenever the canvas width changes.
   var SNAP_PX = 6;
-  var selectedId = null;
+  // Insertion order, not DOM order. One id is the common case; shift-click
+  // (see onPointerDown) grows it into a group that drags as one piece.
+  var selectedIds = [];
   var activeKeyHandler = null;
   var activeDocHandler = null;
   var selectionListener = null;
@@ -22,26 +24,52 @@
     selectionListener = fn;
   }
 
+  // Callers that only know about a single selected item (the touch tools
+  // bar, which has nowhere to put six photos' worth of buttons at once) are
+  // told there's nothing selected whenever it's a group, rather than being
+  // handed an arbitrary one of them.
   function announceSelection() {
-    if (selectionListener) selectionListener(selectedId);
+    if (selectionListener) {
+      selectionListener(selectedIds.length === 1 ? selectedIds[0] : null);
+    }
+  }
+
+  function isSelected(id) {
+    return selectedIds.indexOf(id) !== -1;
+  }
+
+  function applySelectionClasses(canvas) {
+    if (!canvas) return;
+    canvas.querySelectorAll("[data-item-id]").forEach(function (el) {
+      el.classList.toggle("selected", isSelected(el.dataset.itemId));
+    });
+    // Each selected photo's own hover buttons popping open at once, on top of
+    // each other, is more clutter than six photos need — hide them while a
+    // group is selected and fall back to hovering one photo at a time.
+    document.body.classList.toggle("multi-select", selectedIds.length > 1);
   }
 
   function selectItem(canvas, id) {
-    selectedId = id;
-    canvas.querySelectorAll("[data-item-id]").forEach(function (el) {
-      el.classList.toggle("selected", el.dataset.itemId === id);
-    });
+    selectedIds = [id];
+    applySelectionClasses(canvas);
+    announceSelection();
+  }
+
+  // Shift-click adds or removes one photo from the group without disturbing
+  // the rest of it.
+  function toggleSelect(canvas, id) {
+    var idx = selectedIds.indexOf(id);
+    if (idx === -1) selectedIds.push(id);
+    else selectedIds.splice(idx, 1);
+    applySelectionClasses(canvas);
     announceSelection();
   }
 
   function clearSelection(canvas) {
-    var had = selectedId;
-    selectedId = null;
-    if (canvas) {
-      canvas.querySelectorAll(".selected").forEach(function (el) {
-        el.classList.remove("selected");
-      });
-    }
+    var had = selectedIds.length > 0;
+    selectedIds = [];
+    if (canvas) applySelectionClasses(canvas);
+    document.body.classList.remove("multi-select");
     if (had) announceSelection();
   }
   var MIN_WIDTH_PCT = 4;
@@ -201,11 +229,13 @@
     return { left: left, right: right };
   }
 
-  function candidatesFor(items, movingId) {
+  // excludeIds covers every photo moving in this drag, so a group doesn't
+  // snap against its own members as they move together.
+  function candidatesFor(items, excludeIds) {
     var vertical = [0, 50, 100];
     var horizontal = [0];
     items.forEach(function (p) {
-      if (p.id === movingId) return;
+      if (excludeIds.indexOf(p.id) !== -1) return;
       vertical.push(p.x, p.x + p.w / 2, p.x + p.w);
       var h = heightPct(p);
       horizontal.push(p.y, p.y + h / 2, p.y + h);
@@ -306,11 +336,19 @@
       });
       if (!item) return;
 
+      // Shift (or Cmd/Ctrl, for the Mac habit of it) adds or removes this one
+      // photo from the group instead of picking anything up — a modifier
+      // click only ever edits the selection, never starts a drag.
+      if (!handle && (e.shiftKey || e.metaKey || e.ctrlKey)) {
+        toggleSelect(canvas, item.id);
+        return;
+      }
+
       // On a touchscreen a press has to be able to mean "scroll the page", so
       // the first tap only picks a photo up — which is also what reveals its
       // buttons, there being no hover to do it. Dragging then works on the one
       // that is picked up. A mouse keeps dragging straight away.
-      if (e.pointerType === "touch" && !handle && selectedId !== item.id) {
+      if (e.pointerType === "touch" && !handle && !isSelected(item.id)) {
         selectItem(canvas, item.id);
         return;
       }
@@ -323,6 +361,20 @@
 
       e.preventDefault();
       var scale = pctPerPx();
+      // Grabbing a photo that's already part of a selected group drags the
+      // whole group with it; grabbing a resize handle always resizes just
+      // the one photo it's attached to.
+      var group =
+        !handle && isSelected(item.id) && selectedIds.length > 1
+          ? selectedIds
+              .map(function (id) {
+                var p = items.find(function (x) {
+                  return x.id === id;
+                });
+                return p ? { item: p, origX: p.x, origY: p.y } : null;
+              })
+              .filter(Boolean)
+          : null;
       active = {
         item: item,
         block: block,
@@ -336,10 +388,14 @@
         startScrollY: window.scrollY,
         clientX: e.clientX,
         clientY: e.clientY,
+        group: group,
       };
       block.classList.add("dragging");
       block.setPointerCapture(e.pointerId);
-      selectItem(canvas, item.id);
+      // A plain press on a photo already in the group keeps the whole group
+      // selected; only a press on something outside it narrows the
+      // selection down to just that one photo, same as it always did.
+      if (!isSelected(item.id)) selectItem(canvas, item.id);
       startAutoScroll();
     }
 
@@ -365,7 +421,12 @@
         (clientY - active.startY + (window.scrollY - active.startScrollY)) *
         active.scale;
       var threshold = SNAP_PX * active.scale;
-      var cands = candidatesFor(items, active.item.id);
+      var excludeIds = active.group
+        ? active.group.map(function (g) {
+            return g.item.id;
+          })
+        : [active.item.id];
+      var cands = candidatesFor(items, excludeIds);
       var vGuides = [];
       var hGuides = [];
 
@@ -405,6 +466,18 @@
 
         active.item.x = Math.max(-w + MIN_WIDTH_PCT, Math.min(100 - MIN_WIDTH_PCT, nx));
         active.item.y = Math.max(0, ny);
+
+        // The rest of the group — only the photo under the pointer snaps to
+        // a guide; everyone else just keeps the offset they started with.
+        if (active.group) {
+          var dx = active.item.x - active.origX;
+          var dy = active.item.y - active.origY;
+          active.group.forEach(function (g) {
+            if (g.item === active.item) return;
+            g.item.x = g.origX + dx;
+            g.item.y = Math.max(0, g.origY + dy);
+          });
+        }
       } else {
         var nw = active.origW + dxPct;
         nw = Math.max(MIN_WIDTH_PCT, Math.min(100 - active.item.x, nw));
@@ -430,6 +503,12 @@
       active.item.x = Math.round(active.item.x * 100) / 100;
       active.item.y = Math.round(active.item.y * 100) / 100;
       active.item.w = Math.round(active.item.w * 100) / 100;
+      if (active.group) {
+        active.group.forEach(function (g) {
+          g.item.x = Math.round(g.item.x * 100) / 100;
+          g.item.y = Math.round(g.item.y * 100) / 100;
+        });
+      }
       active = null;
       overlay.innerHTML = "";
       applyPositions(canvas, items);
@@ -439,18 +518,26 @@
     // Arrow keys nudge the selected photo — far more precise than dragging,
     // especially for lining something up by a hair.
     function onKeyDown(e) {
-      if (!selectedId) return;
+      if (!selectedIds.length) return;
+      if (e.key === "Escape") {
+        clearSelection(canvas);
+        return;
+      }
       var dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
       var d = dirs[e.key];
       if (!d) return;
-      var target = items.find(function (p) {
-        return p.id === selectedId;
-      });
-      if (!target) return;
       e.preventDefault();
       var stepPct = (e.shiftKey ? 2 : 0.25);
-      target.x = Math.round((target.x + d[0] * stepPct) * 100) / 100;
-      target.y = Math.max(0, Math.round((target.y + d[1] * stepPct) * 100) / 100);
+      // Moves every selected photo by the same nudge, so a group lined up by
+      // dragging stays lined up while it's fine-tuned.
+      selectedIds.forEach(function (id) {
+        var target = items.find(function (p) {
+          return p.id === id;
+        });
+        if (!target) return;
+        target.x = Math.round((target.x + d[0] * stepPct) * 100) / 100;
+        target.y = Math.max(0, Math.round((target.y + d[1] * stepPct) * 100) / 100);
+      });
       applyPositions(canvas, items);
       if (onChange) onChange();
     }
@@ -578,7 +665,10 @@
       freeformActive: freeformActive,
       onSelectionChange: onSelectionChange,
       selectedId: function () {
-        return selectedId;
+        return selectedIds.length === 1 ? selectedIds[0] : null;
+      },
+      selectedIds: function () {
+        return selectedIds.slice();
       },
       COLUMNS: COLUMNS,
       GAP: GAP,

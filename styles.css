@@ -612,6 +612,13 @@ body.touch-tools .photo-block .photo-tools {
   display: none !important;
 }
 
+/* Each selected photo's buttons popping open on top of each other is more
+   clutter than a group needs — hover one at a time instead while several
+   are selected. */
+body.multi-select .photo-block.selected:not(:hover) .photo-tools {
+  display: none;
+}
+
 /* The canvas is shrunk to fit a phone, which would shrink the controls with
    it — a 13px handle becomes 4px. They scale back up by the same amount, so a
    handle is a handle whatever the page is doing. */
