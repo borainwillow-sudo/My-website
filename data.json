@@ -294,6 +294,17 @@
           "x": 51.06,
           "y": 944.62,
           "w": 31.49
+        },
+        {
+          "id": "mx92x5pvaer8ic",
+          "display": "photos/mx92x5pvaer8ic.jpg",
+          "thumb": "photos/mx92x5pvaer8ic-t.jpg",
+          "width": 2560,
+          "height": 1890,
+          "caption": "",
+          "x": 32.57,
+          "y": 1041.55,
+          "w": 47.08252362542955
         }
       ],
       "texts": []
