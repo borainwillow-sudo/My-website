@@ -392,7 +392,7 @@
           "caption": "",
           "x": 1,
           "y": 1412.38,
-          "w": 31.33
+          "w": 27.93
         },
         {
           "id": "mx938jzkwa2czl",
@@ -402,6 +402,17 @@
           "height": 2048,
           "caption": "",
           "x": 34.33,
+          "y": 1412.38,
+          "w": 31.33
+        },
+        {
+          "id": "mx938ugqy5mflb",
+          "display": "photos/mx938ugqy5mflb.jpg",
+          "thumb": "photos/mx938ugqy5mflb-t.jpg",
+          "width": 1477,
+          "height": 2048,
+          "caption": "",
+          "x": 68.52,
           "y": 1412.38,
           "w": 31.33
         }
