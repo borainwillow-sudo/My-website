@@ -245,8 +245,8 @@
           "width": 508,
           "height": 500,
           "caption": "",
-          "x": 39.27,
-          "y": 1470.39,
+          "x": 39.26,
+          "y": 1430.1603232388318,
           "w": 23.59,
           "title": "",
           "link": "https://www.instagram.com/willowborain/"
@@ -329,17 +329,6 @@
           "w": 35.23
         },
         {
-          "id": "mx930kx4okoz67",
-          "display": "photos/mx930kx4okoz67.jpg",
-          "thumb": "photos/mx930kx4okoz67-t.jpg",
-          "width": 1463,
-          "height": 2048,
-          "caption": "",
-          "x": 35.84,
-          "y": 1389.92,
-          "w": 31.33
-        },
-        {
           "id": "mx933vgn407mvz",
           "display": "photos/mx933vgn407mvz.jpg",
           "thumb": "photos/mx933vgn407mvz-t.jpg",
@@ -401,8 +390,8 @@
           "width": 2560,
           "height": 2141,
           "caption": "",
-          "x": 29.77,
-          "y": 1327.57,
+          "x": 29.7,
+          "y": 1331.99,
           "w": 45.16
         }
       ],
