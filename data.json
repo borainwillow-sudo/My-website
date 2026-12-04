@@ -316,6 +316,17 @@
           "x": 25.07,
           "y": 1046.01,
           "w": 52.71
+        },
+        {
+          "id": "mx9308wugz37xh",
+          "display": "photos/mx9308wugz37xh.jpg",
+          "thumb": "photos/mx9308wugz37xh-t.jpg",
+          "width": 1373,
+          "height": 2048,
+          "caption": "",
+          "x": 31.519999999999992,
+          "y": 1259.5078366623711,
+          "w": 31.33
         }
       ],
       "texts": []
