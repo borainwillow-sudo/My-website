@@ -382,6 +382,28 @@
           "x": 54,
           "y": 1248.37,
           "w": 35.35
+        },
+        {
+          "id": "mx938js5s74i7o",
+          "display": "photos/mx938js5s74i7o.jpg",
+          "thumb": "photos/mx938js5s74i7o-t.jpg",
+          "width": 1480,
+          "height": 2048,
+          "caption": "",
+          "x": 1,
+          "y": 1412.38,
+          "w": 31.33
+        },
+        {
+          "id": "mx938jzkwa2czl",
+          "display": "photos/mx938jzkwa2czl.jpg",
+          "thumb": "photos/mx938jzkwa2czl-t.jpg",
+          "width": 1521,
+          "height": 2048,
+          "caption": "",
+          "x": 34.33,
+          "y": 1412.38,
+          "w": 31.33
         }
       ],
       "texts": []
