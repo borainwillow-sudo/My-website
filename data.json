@@ -286,14 +286,14 @@
         },
         {
           "id": "mx9308wugz37xh",
-          "display": "photos/mx9308wugz37xh.jpg",
-          "thumb": "photos/mx9308wugz37xh-t.jpg",
-          "width": 1373,
-          "height": 2048,
+          "display": "photos/mxucrkfe4jdxs2.jpg",
+          "thumb": "photos/mxucrkfe4jdxs2-t.jpg",
+          "width": 2042,
+          "height": 2560,
           "caption": "",
-          "x": 34.79,
-          "y": 1212.47,
-          "w": 35.23
+          "x": 15.96,
+          "y": 1219.37,
+          "w": 71.93
         },
         {
           "id": "mx933vgn407mvz",
@@ -349,6 +349,17 @@
           "x": 17.56,
           "y": 1099.33,
           "w": 39.35
+        },
+        {
+          "id": "mxucr6v3fmouyx",
+          "display": "photos/mxucr6v3fmouyx.jpg",
+          "thumb": "photos/mxucr6v3fmouyx-t.jpg",
+          "width": 1715,
+          "height": 2560,
+          "caption": "",
+          "x": 27.64,
+          "y": 1144.22,
+          "w": 48.51
         }
       ],
       "texts": []
