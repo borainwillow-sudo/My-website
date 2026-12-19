@@ -382,6 +382,17 @@
           "x": 11.93,
           "y": 1318.83,
           "w": 76.98
+        },
+        {
+          "id": "mxud2fx7gxug69",
+          "display": "photos/mxud2fx7gxug69.jpg",
+          "thumb": "photos/mxud2fx7gxug69-t.jpg",
+          "width": 2041,
+          "height": 2560,
+          "caption": "",
+          "x": 1,
+          "y": 1456.44,
+          "w": 31.33
         }
       ],
       "texts": []
