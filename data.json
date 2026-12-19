@@ -371,6 +371,17 @@
           "x": 51.55,
           "y": 1239.52,
           "w": 39.82
+        },
+        {
+          "id": "mxucvbxwnz8qq6",
+          "display": "photos/mxucvbxwnz8qq6.jpg",
+          "thumb": "photos/mxucvbxwnz8qq6-t.jpg",
+          "width": 2560,
+          "height": 1716,
+          "caption": "",
+          "x": 35.885,
+          "y": 1265.328863831615,
+          "w": 31.33
         }
       ],
       "texts": []
