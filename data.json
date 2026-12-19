@@ -425,9 +425,9 @@
           "id": "muh8nwye56r6i6",
           "type": "text",
           "text": "Email me here.",
-          "align": "left",
-          "x": 37.3,
-          "y": 113.31,
+          "align": "center",
+          "x": 31.14,
+          "y": 116.03,
           "w": 37.72,
           "link": "mailto:borainwillow@gmail.com"
         },
@@ -436,8 +436,8 @@
           "type": "text",
           "text": "Photographer from Cape Town. \n\nCommercial clients include YOCO, Superbalist, Deluxe Coffeeworks, Continental China, SA Harvest, Ballo Eyewear, Merwe Mode and 4WKS. With work published in Dazed and Tortoise Magazine.",
           "align": "center",
-          "x": 12.840000000000003,
-          "y": 66.73980240549828,
+          "x": 12.84,
+          "y": 66.74,
           "w": 74.32
         }
       ]
